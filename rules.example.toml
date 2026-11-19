@@ -352,6 +352,18 @@ from_regex = [
   #      @mailproxy\.zohodeluge\.com$   ... at Zoho's mail proxy, at the very end
   #    Not caught: notifications@zohodeluge.com, alerts@mailproxy.zohodeluge.com.
   '-(?:gmail|outlook|hotmail|yahoo)@mailproxy\.zohodeluge\.com$',
+
+  # 17) Any character outside plain ASCII in the address.
+  #        no-reply@——angxroluo1q9rekfvj9jcqhu5keq.live.com   (shown as "Peacock Member
+  #        Account Portal"; those are long dashes, not hyphens)
+  #    Spam tools put look-alike characters (long dashes, Cyrillic letters) into the
+  #    address so it dodges rules like 11. Addresses with accented or non-Latin letters
+  #    are allowed but almost never used; companies all send from plain ASCII.
+  #    Piece by piece:
+  #      [^\x00-\x7f]     one character that is not plain ASCII (codes 0-127)
+  #    Not caught: any ordinary address such as news@my-shop.com.
+  #    Caveat: a real sender with an accented address (josé@ejemplo.es) would match.
+  '[^\x00-\x7f]',
 ]
 
 # Regular expressions tested against the SUBJECT line (same symbols as above).
