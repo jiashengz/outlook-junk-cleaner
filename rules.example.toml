@@ -254,7 +254,7 @@ from_regex = [
   '^no-reply@(?=[a-z0-9]*[0-9])(?=[a-z0-9]*[b-df-hj-np-tv-z]{3})[a-z0-9]{7}\.com$',
 
   # 10) Any sender at a cheap throwaway domain ending: .top, .xyz, .site, .online,
-  #     .space, .study, .sbs, .one, .life, .club, .shop or .lat.
+  #     .space, .study, .sbs, .one, .life, .club, .shop, .lat or .store.
   #        ydjciixa@iztbvh.hshuw.top   (shown as "McAfee Subscription Notification")
   #        outlet@lemonriver.xyz       (shown as "Gutter Coverage Experts")
   #        admin@marketreach.site      (shown as "Costco Thanksgiving Feast Box")
@@ -262,17 +262,18 @@ from_regex = [
   #        no-reply@learndfvista.study (shown as "🔒Cloud Security Alert")
   #        cxixijv@bavvaq.club         (shown as "Healthcare.com- Medicare Advantage Plans")
   #        iwjticfa@gefluegel.shop     (shown as "Lowe's Rewards Dept")
+  #        wrfbkifet@olhares.store     (shown as "Cloud System Alerts")
   #    These names cost cents, so scam senders register a new one every few days; real
   #    companies and people essentially never mail from one.
   #    Piece by piece:
   #      @[^@]+           after the @, anything (any subdomains) ...
-  #      \.(?:top|xyz|site|online|space|study|sbs|one|life|club|shop|lat)$
+  #      \.(?:top|xyz|site|online|space|study|sbs|one|life|club|shop|lat|store)$
   #                       ... ending in one of these
   #    Not caught: anything ending .com, .net, .org, or a@topshop.com (the dot must come
   #    right before the ending, at the very end).
   #    Caveat: a rare real sender on one of these (Alphabet's investor site abc.xyz)
   #    would match.
-  '@[^@]+\.(?:top|xyz|site|online|space|study|sbs|one|life|club|shop|lat)$',
+  '@[^@]+\.(?:top|xyz|site|online|space|study|sbs|one|life|club|shop|lat|store)$',
 
   # 11) An address, or a domain part, that starts with a hyphen.
   #        no-reply@--ulhphobiuyxbvpr.mzcaosglhmqggk.ph   (shown as "Canvas Prints🔥70% OFF")
