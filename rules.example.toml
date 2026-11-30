@@ -461,6 +461,20 @@ sender_name_regex = [
   #      \s*$             ... and nothing after that
   #    Not caught: "Membership Team", "Costco Membership Services", "Membership" alone.
   '\S\s+Membership(?:\s+Expired)?\s*$',
+
+  # 2) A sender name that starts with the word "Cloud".
+  #        "Cloud Services" <notification@mirandakerronline.com>  "Service Termination Notice"
+  #        "Cloud System Alerts", "Cloud Team", "☁️Cloud Alert", "🔒Cloud Security Alert",
+  #        "📦Cloud Billing"
+  #    The fake "your storage is full / your files will be deleted" campaign never names
+  #    a company. Real storage mail comes from the brand ("iCloud", "Google",
+  #    "Microsoft OneDrive", "Dropbox").
+  #    Piece by piece:
+  #      ^\W*             from the start, after any emoji or symbols ...
+  #      Cloud            ... the word "Cloud" (any capitals) ...
+  #      \b               ... as a whole word
+  #    Not caught: "Cloudflare", "iCloud", "Google Cloud", "SoundCloud".
+  '^\W*Cloud\b',
 ]
 
 # ---------------------------------------------------------------------------
