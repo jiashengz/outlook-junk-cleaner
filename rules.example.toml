@@ -74,6 +74,7 @@ subject_contains = [
   "erection",   # sex-pill spam ("Strong Peak Formula"), sent from hijacked domains
   "rock-hard",  # the same kind ("Doctor's Morning Potency"), also from hijacked domains
   "gorilla cart", # fake Home Depot "Your Gorilla Cart reward" from hijacked addresses
+  "extend your membership", # "YOUR <brand> MEMBERSHIP HAS EXPIRED! EXTEND YOUR MEMBERSHIP NOW!"
 ]
 
 # Regular expressions tested against the sender's ADDRESS only
