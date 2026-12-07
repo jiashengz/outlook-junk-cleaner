@@ -2,9 +2,9 @@
 //
 // Microsoft Graph calls this Worker's hidden URL whenever a message is created in
 // the Junk Email folder (or the Inbox, see below); the Worker then does what
-// cleaner.py does: messages in Junk that match the rules are marked as read and
-// moved to Deleted Items (or deleted permanently for permanently_delete_domains). If rules.toml has an [inbox] section,
-// it also watches the Inbox: the newest Inbox messages that match ITS rules are moved
+// cleaner.py does: messages in Junk that match the rules are marked as read, labelled
+// "Spam cleaner" and moved to Deleted Items (or deleted permanently for
+// permanently_delete_domains). If rules.toml has an [inbox] section, it also watches the Inbox: the newest Inbox messages that match ITS rules are moved
 // to Deleted Items (never deleted permanently). Nothing else is touched.
 //
 // Every 15 minutes a cron run renews the Graph subscriptions (they expire after a few
@@ -28,6 +28,7 @@ const FOLDERS = [
 const INBOX_TOP = 50;           // the Inbox is only checked for new mail: its newest 50
 const SUBSCRIPTION_HOURS = 72;  // Graph allows at most ~7 days for mail
 const MAX_MOVES = 15;           // per run: Cloudflare's free plan allows 50 outgoing requests
+const LABEL = "Spam cleaner";   // Outlook category put on every moved message
 
 export default {
   async fetch(request, env, ctx) {
@@ -202,9 +203,9 @@ async function sweep(env) {
     }
     if (!reason) continue;
     try {
-      // Mark read AFTER the move, on the moved copy (same as cleaner.py).
+      // Mark read and label AFTER the move, on the moved copy (same as cleaner.py).
       const copy = await graph(token, "POST", `/me/messages/${m.id}/move`, { destinationId: "deleteditems" });
-      await graph(token, "PATCH", `/me/messages/${copy.id}`, { isRead: true });
+      await graph(token, "PATCH", `/me/messages/${copy.id}`, { isRead: true, categories: [LABEL] });
       moved++;
       console.log(`Moved to Deleted Items  (${reason}) ${describe(m)}`);
     } catch (e) {
@@ -226,7 +227,7 @@ async function sweep(env) {
     if (!reason) continue;
     try {
       const copy = await graph(token, "POST", `/me/messages/${m.id}/move`, { destinationId: "deleteditems" });
-      await graph(token, "PATCH", `/me/messages/${copy.id}`, { isRead: true });
+      await graph(token, "PATCH", `/me/messages/${copy.id}`, { isRead: true, categories: [LABEL] });
       moved++;
       console.log(`Moved from Inbox to Deleted Items  (${reason}) ${describe(m)}`);
     } catch (e) {

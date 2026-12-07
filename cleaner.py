@@ -3,8 +3,8 @@
 Junk-folder cleaner for Outlook.com / Hotmail, using the Microsoft Graph API.
 
 It does exactly one thing: messages in the Junk Email folder that match a rule
-in rules.toml are marked as read and moved to Deleted Items, or, for domains in
-permanently_delete_domains, deleted permanently. If rules.toml has an [inbox]
+in rules.toml are marked as read, labelled "Spam cleaner" and moved to Deleted
+Items, or, for domains in permanently_delete_domains, deleted permanently. If rules.toml has an [inbox]
 section, the newest Inbox messages that match ITS rules (and only those) are moved
 to Deleted Items too; nothing in the Inbox is ever deleted permanently. Nothing
 else is ever touched.
@@ -50,6 +50,7 @@ LOG_MAX_BYTES = 1_000_000   # cleaner.log rotates at 1 MB ...
 LOG_BACKUPS = 3             # ... keeping 3 old copies: at most 4 MB in total
 MAX_PAGES = 50              # read at most 50 x 100 = 5000 Junk messages per run
 INBOX_TOP = 50              # the Inbox is only checked for new mail: its newest 50
+LABEL = "Spam cleaner"      # Outlook category put on every moved message
 
 log = logging.getLogger("junk-cleaner")
 
@@ -277,8 +278,9 @@ class Graph:
                 break
         return out
 
-    def mark_read(self, msg_id: str) -> None:
-        self._req("PATCH", f"{GRAPH}/me/messages/{msg_id}", json={"isRead": True})
+    def mark_read_and_label(self, msg_id: str) -> None:
+        self._req("PATCH", f"{GRAPH}/me/messages/{msg_id}",
+                  json={"isRead": True, "categories": [LABEL]})
 
     def permanent_delete(self, msg_id: str) -> None:
         self._req("POST", f"{GRAPH}/me/messages/{msg_id}/permanentDelete")
@@ -315,9 +317,9 @@ def run(cfg: dict) -> int:
         if not reason:
             continue
         try:
-            # Mark read AFTER the move, on the moved copy: marking first can be lost
+            # Mark read and label AFTER the move, on the moved copy: marking first can be lost
             # when Outlook moves the message before the read flag is saved.
-            graph.mark_read(graph.move_to_deleted_items(m["id"]))
+            graph.mark_read_and_label(graph.move_to_deleted_items(m["id"]))
             moved += 1
             log.info("Moved to Deleted Items  (%s) %s", reason, describe(m))
         except Exception as e:  # keep going with the rest
@@ -340,7 +342,7 @@ def clean_inbox(rules: Rules, graph: Graph) -> int:
         if not reason:
             continue
         try:
-            graph.mark_read(graph.move_to_deleted_items(m["id"]))
+            graph.mark_read_and_label(graph.move_to_deleted_items(m["id"]))
             log.info("Moved from Inbox to Deleted Items  (%s) %s", reason, describe(m))
         except Exception as e:
             errors += 1
