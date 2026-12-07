@@ -41,10 +41,11 @@ sender_name_contains = [
   "\U000E0139",
   # Decorated fake brand names: real companies don't put check marks, bullets, padlocks,
   # red alert dots, clouds, exclamation marks, boxes, lightning, megaphones, orange
-  # hearts or dollar signs in their sender name.
+  # hearts, dollar signs or ribbons in their sender name.
   # "Capital One Venture Card ✅", "Lowe's Window Offer ✔️", "• Healthcare.com- Medicare
   # Advantage Plan Choices", "🔐Amazon Prime", "🔴McAfee", "☁️Cloud Alert",
-  # "❗Paramount+ Account", "🔒Cloud Security Alert", "📦Cloud Billing", "⚡Storage Notice", "Discover Credit Card 📢", "Thank You 🧡 The Home Depot®", "💲Casino Rewards💲".
+  # "❗Paramount+ Account", "🔒Cloud Security Alert", "📦Cloud Billing", "⚡Storage Notice", "Discover Credit Card 📢", "Thank You 🧡 The Home Depot®", "💲Casino Rewards💲",
+  # "Oprah Gifts Picks 🎀".
   "✅",
   "✔",
   "•",
@@ -58,6 +59,7 @@ sender_name_contains = [
   "📢",
   "🧡",
   "💲",
+  "🎀",
   "Balance Transfer Desk",  # credit card spam
   "Riverbend Ranch Deals",  # "free meat box" spam
   "Canvas Prints",          # canvas-print sale spam from ever-changing random domains
