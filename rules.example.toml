@@ -77,6 +77,7 @@ subject_contains = [
   "rock-hard",  # the same kind ("Doctor's Morning Potency"), also from hijacked domains
   "gorilla cart", # fake Home Depot "Your Gorilla Cart reward" from hijacked addresses
   "extend your membership", # "YOUR <brand> MEMBERSHIP HAS EXPIRED! EXTEND YOUR MEMBERSHIP NOW!"
+  "important billing information", # fake "Geek Squad" renewal invoices sent from personal addresses
 ]
 
 # Regular expressions tested against the sender's ADDRESS only
